@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tariqi - Démo web</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--navy:#0B1F3A;--navy2:#15305A;--green:#1FAF6B;--green-soft:#E6F7EF;--white:#FFFFFF;--bg:#F3F6FA;--line:#E2E8F0;--muted:#64748B;--text:#0F172A;--red:#D64545;--r:20px}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:linear-gradient(160deg,#0B1F3A 0%,#15305A 60%,#0E3B33 100%);color:var(--text);display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px}
+h1,h2,h3,.brand{font-family:'Space Grotesk',Inter,sans-serif;margin:0;letter-spacing:-.01em}
+.stage{width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.phone{width:100%;height:820px;max-height:calc(100vh - 140px);background:var(--bg);border-radius:36px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35);display:flex;flex-direction:column;position:relative}
+.topbar{background:var(--navy);color:var(--white);padding:22px 22px 18px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:22px;font-weight:700;display:flex;align-items:center;gap:10px}
+.brand svg{display:block}
+.tag{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#9FB7D1;background:rgba(255,255,255,.08);padding:6px 10px;border-radius:999px}
+.screen{flex:1;overflow-y:auto;padding:20px 20px 96px;display:none;animation:fade .35s ease}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:var(--white);border-radius:var(--r);padding:22px;margin-bottom:18px;position:relative;overflow:hidden}
+.hero h2{font-size:24px;line-height:1.2;margin-bottom:6px}
+.hero p{margin:0;color:#B9CCE0;font-size:14px;line-height:1.5}
+.hero::after{content:"";position:absolute;right:-40px;bottom:-60px;width:160px;height:160px;border-radius:50%;background:rgba(31,175,107,.25)}
+.card{background:var(--white);border-radius:var(--r);padding:18px;box-shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.05);margin-bottom:14px}
+.field{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--white);margin-bottom:10px}
+.dot{width:10px;height:10px;border-radius:50%;flex:0 0 10px}
+.dot.g{background:var(--green)}
+.dot.n{background:var(--navy);border-radius:3px}
+.field small{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.field span{font-size:15px;font-weight:500}
+.row{display:flex;gap:10px}
+.row .field{flex:1;margin-bottom:0}
+.btn{width:100%;border:0;border-radius:14px;padding:15px;font-size:16px;font-weight:600;font-family:inherit;background:var(--green);color:var(--white);cursor:pointer;transition:transform .15s ease,opacity .2s;margin-top:12px;box-shadow:0 10px 24px rgba(31,175,107,.35)}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{background:#CBD5E1;box-shadow:none;cursor:not-allowed;transform:none}
+.btn.ghost{background:var(--green-soft);color:#14784A;box-shadow:none}
+.btn.danger{background:var(--red);box-shadow:0 10px 24px rgba(214,69,69,.3)}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:6px 2px 10px}
+.sec h3{font-size:17px}
+.sec span{font-size:13px;color:var(--muted)}
+.trip{display:flex;gap:14px;align-items:center}
+.avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--navy2),var(--navy));color:var(--white);display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Space Grotesk',sans-serif;flex:0 0 48px}
+.trip .info{flex:1;min-width:0}
+.trip .name{font-weight:600;font-size:15px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.trip .meta{font-size:13px;color:var(--muted);margin-top:4px}
+.price{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;color:var(--navy);text-align:right}
+.price small{display:block;font-family:Inter;font-size:11px;color:var(--muted);font-weight:500}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:var(--green-soft);color:#14784A}
+.chip.s{background:#EEF2F7;color:#334155}
+.rating{color:#E0A100;font-weight:600}
+.trip-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.trip-foot button{border:0;background:var(--navy);color:var(--white);font-family:inherit;font-weight:600;font-size:14px;padding:10px 16px;border-radius:12px;cursor:pointer}
+.trip-foot button:hover{background:var(--navy2)}
+.summary{display:flex;flex-direction:column;gap:12px}
+.line{display:flex;justify-content:space-between;font-size:15px}
+.line span:first-child{color:var(--muted)}
+.line b{font-weight:600}
+.total{border-top:1px solid var(--line);padding-top:12px;margin-top:4px;font-size:17px}
+.ok{text-align:center;padding:14px 6px}
+.ok .check{width:64px;height:64px;border-radius:50%;background:var(--green);color:var(--white);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:30px;box-shadow:0 12px 30px rgba(31,175,107,.4)}
+.ok h3{font-size:20px;margin-bottom:6px}
+.ok p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+.profile{text-align:center;padding:12px 0 4px}
+.profile .avatar{width:84px;height:84px;margin:0 auto 12px;font-size:30px;flex:none}
+.profile h3{font-size:21px}
+.profile p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 6px}
+.stats div{background:var(--bg);border-radius:14px;padding:12px 6px;text-align:center}
+.stats b{display:block;font-family:'Space Grotesk',sans-serif;font-size:20px;color:var(--navy)}
+.stats small{font-size:11px;color:var(--muted)}
+.review{font-size:14px;color:#334155;line-height:1.5;padding:12px 0;border-bottom:1px solid var(--line)}
+.review:last-child{border-bottom:0}
+.review b{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-top:4px}
+.sos{width:100%;border:0;border-radius:var(--r);padding:20px;background:var(--red);color:var(--white);font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;cursor:pointer;box-shadow:0 12px 30px rgba(214,69,69,.35)}
+.note{font-size:12px;color:var(--muted);text-align:center;margin:12px 0 0;line-height:1.5}
+.feature{display:flex;gap:14px;align-items:flex-start}
+.feature .ic{width:40px;height:40px;border-radius:12px;background:var(--green-soft);color:#14784A;display:flex;align-items:center;justify-content:center;flex:0 0 40px;font-size:18px}
+.feature h4{margin:0 0 4px;font-size:15px}
+.feature p{margin:0;font-size:13px;color:var(--muted);line-height:1.45}
+.bottom{position:absolute;left:0;right:0;bottom:0;background:var(--white);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:10px 6px 16px}
+.bottom button{border:0;background:none;font-family:inherit;font-size:11px;color:var(--muted);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;font-weight:500}
+.bottom button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bottom button.on{color:var(--green)}
+.demo{color:#9FB7D1;font-size:12px;text-align:center;line-height:1.5;max-width:380px}
+</style>
+</head>
+<body>
+<div class="stage">
+<div class="phone">
+  <header class="topbar">
+    <div class="brand"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#1FAF6B"/><circle cx="9.5" cy="22.5" r="3" fill="#0B1F3A"/><path d="M9.5 19.5C9.5 13 22.5 16.5 22.5 10" fill="none" stroke="#0B1F3A" stroke-width="2.6" stroke-linecap="round"/><circle cx="22.5" cy="9" r="3.4" fill="#FFFFFF" stroke="#0B1F3A" stroke-width="2.2"/></svg><span>Tari<em style="font-style:normal;color:#1FAF6B">qi</em></span></div>
+    <span class="tag">Démo · données fictives</span>
+  </header>
+
+  <!-- ACCUEIL -->
+  <section class="screen on" id="s-rech">
+    <div class="hero">
+      <h2>Où allez-vous aujourd'hui ?</h2>
+      <p>Trouvez un trajet partagé près de chez vous, en quelques secondes.</p>
+    </div>
+    <div class="card">
+      <div class="field"><span class="dot g"></span><div><small>Départ</small><span>Ma position (simulée)</span></div></div>
+      <div class="field"><span class="dot n"></span><div><small>Arrivée</small><span>Campus universitaire</span></div></div>
+      <div class="row">
+        <div class="field"><div><small>Heure</small><span>07:30</span></div></div>
+        <div class="field"><div><small>Places</small><span>1 personne</span></div></div>
+      </div>
+      <button class="btn" onclick="show('s-res')">Rechercher un trajet</button>
+    </div>
+    <div class="card">
+      <div class="feature"><div class="ic">◎</div><div><h4>Géolocalisation</h4><p>Des trajets proposés autour de votre point de départ réel.</p></div></div>
+    </div>
+    <div class="card">
+      <div class="feature"><div class="ic">✓</div><div><h4>Profils vérifiés</h4><p>Identité, véhicule et assurance contrôlés avant chaque réservation.</p></div></div>
+    </div>
+    <p class="note">Démonstration : aucune donnée réelle n'est enregistrée.</p>
+  </section>
+
+  <!-- TRAJETS -->
+  <section class="screen" id="s-res">
+    <div class="sec"><h3>3 trajets trouvés</h3><span>Triés par heure</span></div>
+    <div class="card">
+      <div class="trip">
+        <div class="avatar">YB</div>
+        <div class="info">
+          <div class="name">Yasmine B. <span class="chip">✓ Vérifiée</span></div>
+          <div class="meta">07:30 · 2 places · <span class="rating">★ 4,9</span></div>
+        </div>
+        <div class="price">3,5 DT<small>par personne</small></div>
+      </div>
+      <div class="trip-foot"><span class="chip s">Non-fumeur</span><button onclick="reserver('Yasmine B.','07:30','3,5 DT')">Réserver</button></div>
+    </div>
+    <div class="card">
+      <div class="trip">
+        <div class="avatar">KT</div>
+        <div class="info">
+          <div class="name">Karim T. <span class="chip">✓ Vérifié</span></div>
+          <div class="meta">08:00 · 1 place · <span class="rating">★ 4,7</span></div>
+        </div>
+        <div class="price">4 DT<small>par personne</small></div>
+      </div>
+      <div class="trip-foot"><span class="chip s">Musique au choix</span><button onclick="reserver('Karim T.','08:00','4 DT')">Réserver</button></div>
+    </div>
+    <div class="card">
+      <div class="trip">
+        <div class="avatar">SM</div>
+        <div class="info">
+          <div class="name">Sana M. <span class="chip">✓ Vérifiée</span></div>
+          <div class="meta">17:30 · 3 places · <span class="rating">★ 4,8</span></div>
+        </div>
+        <div class="price">3 DT<small>par personne</small></div>
+      </div>
+      <div class="trip-foot"><span class="chip s">Retour du campus</span><button onclick="reserver('Sana M.','17:30','3 DT')">Réserver</button></div>
+    </div>
+    <p class="note">Les prix sont des exemples fictifs.</p>
+  </section>
+
+  <!-- RESERVATION -->
+  <section class="screen" id="s-resv">
+    <div class="sec"><h3>Votre réservation</h3><span id="r-step">Récapitulatif</span></div>
+    <div class="card" id="r-recap">
+      <div class="summary">
+        <div class="line"><span>Conducteur</span><b id="r-cond">—</b></div>
+        <div class="line"><span>Heure de départ</span><b id="r-heure">—</b></div>
+        <div class="line"><span>Trajet</span><b>Domicile → Campus</b></div>
+        <div class="line total"><span>Votre part des frais</span><b id="r-prix">—</b></div>
+      </div>
+      <button class="btn" id="confirm" onclick="confirmer()" disabled>Confirmer la place</button>
+    </div>
+    <div class="card ok" id="r-ok" style="display:none">
+      <div class="check">✓</div>
+      <h3>Place réservée</h3>
+      <p>Le conducteur a reçu votre demande. Les frais sont partagés directement dans l'application.</p>
+    </div>
+    <p class="note">Choisissez un trajet dans l'onglet Trajets pour commencer.</p>
+  </section>
+
+  <!-- PROFIL -->
+  <section class="screen" id="s-prof">
+    <div class="card profile">
+      <div class="avatar">YB</div>
+      <h3>Yasmine B. <span class="chip">✓ Identité vérifiée</span></h3>
+      <p>Conductrice · Compacte grise · Assurance vérifiée</p>
+      <div class="stats">
+        <div><b>4,9</b><small>Note moyenne</small></div>
+        <div><b>38</b><small>Trajets</small></div>
+        <div><b>100%</b><small>Ponctuel</small></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="sec" style="margin:0 0 6px"><h3>Avis récents</h3></div>
+      <div class="review">« Ponctuelle et agréable, trajet très confortable. »<b>★★★★★ · Il y a 2 jours</b></div>
+      <div class="review">« Conduite calme, arrivée à l'heure. »<b>★★★★★ · Il y a 1 semaine</b></div>
+    </div>
+    <p class="note">Chaque passager peut évaluer son trajet après l'arrivée.</p>
+  </section>
+
+  <!-- SECURITE -->
+  <section class="screen" id="s-secu">
+    <div class="sec"><h3>Sécurité</h3><span>Pendant le trajet</span></div>
+    <div class="card">
+      <div class="feature" style="margin-bottom:14px"><div class="ic">⇪</div><div><h4>Partage du trajet</h4><p>Un proche suit votre position en direct, du départ à l'arrivée.</p></div></div>
+      <button class="btn ghost" id="share" onclick="partager()">Partager mon suivi</button>
+    </div>
+    <div class="card">
+      <div class="feature" style="margin-bottom:14px"><div class="ic">!</div><div><h4>Alerte d'urgence</h4><p>Un appui prévient vos contacts désignés avec votre position.</p></div></div>
+      <button class="sos" id="sos" onclick="alerte()">Bouton d'urgence</button>
+    </div>
+    <p class="note">Démonstration : aucun partage ni alerte réels ne sont envoyés.</p>
+  </section>
+
+  <nav class="bottom" aria-label="Navigation">
+    <button class="tab on" data-s="s-rech"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Accueil</button>
+    <button class="tab" data-s="s-res"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/></svg>Trajets</button>
+    <button class="tab" data-s="s-prof"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profil</button>
+    <button class="tab" data-s="s-secu"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Sécurité</button>
+  </nav>
+</div>
+<p class="demo">Démonstration Tariqi. Parcours : Accueil, Trajets, Réservation, Profil, Sécurité.</p>
+</div>
+
+<script>
+const screens=['s-rech','s-res','s-resv','s-prof','s-secu'];
+function show(id){
+  screens.forEach(s=>document.getElementById(s).classList.toggle('on',s===id));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.s===id||(id==='s-resv'&&t.dataset.s==='s-res')));
+  document.querySelector('.phone .screen.on').scrollTop=0;
+}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>show(t.dataset.s)));
+function reserver(c,h,p){
+  document.getElementById('r-cond').textContent=c;
+  document.getElementById('r-heure').textContent=h;
+  document.getElementById('r-prix').textContent=p;
+  document.getElementById('confirm').disabled=false;
+  document.getElementById('r-recap').style.display='block';
+  document.getElementById('r-ok').style.display='none';
+  document.getElementById('r-step').textContent='Récapitulatif';
+  show('s-resv');
+}
+function confirmer(){
+  document.getElementById('r-recap').style.display='none';
+  document.getElementById('r-ok').style.display='block';
+  document.getElementById('r-step').textContent='Confirmé';
+}
+function partager(){
+  const b=document.getElementById('share');
+  b.textContent='Suivi partagé (démo)';
+  b.disabled=true;
+}
+function alerte(){
+  const b=document.getElementById('sos');
+  b.textContent='Alerte simulée envoyée (démo)';
+  b.disabled=true;
+}
+</script>
+</body>
+</html>
